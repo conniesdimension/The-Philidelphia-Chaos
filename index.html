@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Philadelphia Chaos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0709;
+    --card: #1a0f13;
+    --line: #3a1f2b;
+    --pink: #ff4fa3;
+    --pink-soft: #ff9ccf;
+    --text: #f5e6ee;
+    --muted: #b98aa3;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: radial-gradient(ellipse at 50% 20%, #2a0f1e 0%, var(--bg) 60%);
+    color: var(--text);
+    font-family: 'Space Mono', monospace;
+    line-height: 1.6;
+  }
+
+  /* NAV BAR */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 40px;
+    background: rgba(13,7,9,0.92);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(6px);
+  }
+  .logo { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--pink); letter-spacing: 2px; }
+  nav ul { display: flex; gap: 6px; list-style: none; flex-wrap: wrap; }
+  nav a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;
+    padding: 8px 14px; border-radius: 4px; transition: 0.2s;
+  }
+  nav a:hover, nav a.active { color: var(--pink); background: rgba(255,79,163,0.12); }
+
+  /* HERO */
+  .hero { text-align: center; padding: 90px 20px 60px; }
+  .kicker { color: var(--muted); letter-spacing: 8px; font-size: 0.8rem; text-transform: uppercase; }
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 12vw, 10rem);
+    line-height: 1; color: var(--pink);
+    text-shadow: 0 0 40px rgba(255,79,163,0.4);
+    margin: 10px 0;
+  }
+  .subtitle { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: 14px; color: var(--pink-soft); }
+  .tagline { margin: 40px auto 0; max-width: 700px; color: var(--muted); font-style: italic; }
+  .divider { width: 80px; height: 2px; background: var(--pink); margin: 40px auto; box-shadow: 0 0 12px var(--pink); }
+
+  /* STATS */
+  .stats { display: flex; justify-content: center; gap: 60px; flex-wrap: wrap; padding: 10px 20px 60px; }
+  .stat { text-align: center; }
+  .stat b { display: block; font-family: 'Bebas Neue', sans-serif; font-size: 3.2rem; color: var(--pink); line-height: 1; }
+  .stat span { color: var(--muted); font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; }
+
+  /* CARDS */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; max-width: 1100px; margin: 0 auto; padding: 0 24px 80px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 28px; transition: 0.25s; }
+  .card:hover { border-color: var(--pink); transform: translateY(-4px); box-shadow: 0 8px 30px rgba(255,79,163,0.15); }
+  .card .icon { font-size: 1.8rem; }
+  .card h3 { font-family: 'Bebas Neue', sans-serif; color: var(--pink); font-size: 1.8rem; letter-spacing: 1px; margin: 14px 0 8px; }
+  .card p { color: var(--muted); font-size: 0.9rem; }
+
+  /* SECTIONS */
+  section.page { max-width: 900px; margin: 0 auto; padding: 70px 24px; border-top: 1px solid var(--line); }
+  section.page h2 { font-family: 'Bebas Neue', sans-serif; font-size: 3rem; color: var(--pink); letter-spacing: 2px; margin-bottom: 16px; }
+  section.page p { color: #d9b8c9; margin-bottom: 14px; }
+
+  footer { text-align: center; color: #7a5568; font-size: 0.75rem; letter-spacing: 3px; padding: 40px; border-top: 1px solid var(--line); }
+
+  @media (max-width: 700px) {
+    nav { flex-direction: column; gap: 10px; padding: 14px; }
+    .stats { gap: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">PHILADELPHIA-CHAOS</div>
+  <ul>
+    <li><a href="#home" class="active">Home</a></li>
+    <li><a href="characters.html">Characters</a></li>
+    <li><a href="locations.html">Locations</a></li>
+    <li><a href="#lore">Lore</a></li>
+    <li><a href="#timeline">Timeline</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="home">
+  <div class="kicker">West Philadelphia &middot; 2005</div>
+  <h1>PHILADELPHIA CHAOS</h1>
+  <div class="subtitle">TOO MANY TO CHOOSE</div>
+  <p class="tagline">"Wren told you to tell Malachi dinner is ready."</p>
+  <div class="divider"></div>
+</header>
+
+<div class="stats">
+  <div class="stat"><b>10</b><span>Characters</span></div>
+  <div class="stat"><b>5</b><span>Locations</span></div>
+  <div class="stat"><b>3</b><span>Factions</span></div>
+  <div class="stat"><b>2005</b><span>Setting</span></div>
+</div>
+
+<div class="cards">
+  <a class="card" href="characters.html" style="text-decoration:none">
+    <div class="icon">👥</div>
+    <h3>CHARACTERS</h3>
+    <p>Describe who the main characters are and what they do.</p>
+  </a>
+  <a class="card" href="locations.html" style="text-decoration:none">
+    <div class="icon">📍</div>
+    <h3>LOCATIONS</h3>
+    <p>Describe the important places in your world.</p>
+  </a>
+  <a class="card" href="#lore" style="text-decoration:none">
+    <div class="icon">📖</div>
+    <h3>LORE</h3>
+    <p>The rules, history, and secrets of your world.</p>
+  </a>
+</div>
+
+<section class="page" id="characters">
+  <h2>CHARACTERS</h2>
+  <p>Write about your first character here. Copy this block to add more.</p>
+</section>
+
+<section class="page" id="locations">
+  <h2>LOCATIONS</h2>
+  <p>Write about your first location here.</p>
+</section>
+
+<section class="page" id="lore">
+  <h2>LORE</h2>
+  <p>Write your world's lore and rules here.</p>
+</section>
+
+<section class="page" id="timeline">
+  <h2>TIMELINE</h2>
+  <p>List major events in order here.</p>
+</section>
+
+<footer>PHILADELPHIA CHAOS &middot; BUILT WITH GITHUB PAGES</footer>
+
+</body>
+</html>
