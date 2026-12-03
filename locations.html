@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Locations - Philadelphia Chaos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0709;
+    --card: #1a0f13;
+    --line: #3a1f2b;
+    --pink: #ff4fa3;
+    --pink-soft: #ff9ccf;
+    --text: #f5e6ee;
+    --muted: #b98aa3;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(ellipse at 50% 0%, #2a0f1e 0%, var(--bg) 55%);
+    color: var(--text);
+    font-family: 'Space Mono', monospace;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* NAV BAR */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 40px;
+    background: rgba(13,7,9,0.92);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(6px);
+  }
+  .logo { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--pink); letter-spacing: 2px; text-decoration: none; }
+  nav ul { display: flex; gap: 6px; list-style: none; flex-wrap: wrap; }
+  nav a.link {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;
+    padding: 8px 14px; border-radius: 4px; transition: 0.2s;
+  }
+  nav a.link:hover, nav a.link.active { color: var(--pink); background: rgba(255,79,163,0.12); }
+
+  /* HEADER */
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+  header.top { padding: 70px 0 30px; border-bottom: 1px solid var(--line); margin-bottom: 36px; }
+  header.top h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 9vw, 6.5rem);
+    color: var(--pink); line-height: 1;
+    text-shadow: 0 0 30px rgba(255,79,163,0.35);
+  }
+  header.top p { color: var(--muted); margin-top: 10px; }
+
+  /* SEARCH + FILTERS */
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 36px; }
+  #search {
+    background: var(--card); border: 1px solid var(--line); color: var(--text);
+    font-family: inherit; font-size: 0.9rem; padding: 12px 16px; border-radius: 4px; width: 260px;
+  }
+  #search:focus { outline: none; border-color: var(--pink); }
+  .chip {
+    background: var(--card); border: 1px solid var(--line); color: var(--muted);
+    font-family: inherit; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase;
+    padding: 11px 16px; border-radius: 4px; cursor: pointer; transition: 0.2s;
+  }
+  .chip:hover { color: var(--pink); border-color: var(--pink); }
+  .chip.on { background: var(--pink); border-color: var(--pink); color: #1a0510; font-weight: 700; }
+
+  /* LOCATION CARDS */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; padding-bottom: 80px; }
+  .loc {
+    background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--pink);
+    border-radius: 6px; padding: 26px; transition: 0.25s;
+  }
+  .loc:hover { border-color: var(--pink); transform: translateY(-4px); box-shadow: 0 8px 30px rgba(255,79,163,0.18); }
+  .loc-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .loc-icon { font-size: 2rem; }
+  .loc h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.9rem; letter-spacing: 1px; line-height: 1.1; }
+  .area { color: var(--pink-soft); font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; }
+  .loc p.desc { color: #d9b8c9; font-size: 0.9rem; margin-bottom: 18px; }
+  .hangs { border-top: 1px solid var(--line); padding-top: 14px; }
+  .hangs small { display: block; color: var(--muted); font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 8px; }
+  .names { display: flex; flex-wrap: wrap; gap: 8px; }
+  .names a {
+    color: var(--pink-soft); text-decoration: none; font-size: 0.75rem;
+    border: 1px solid var(--pink); border-radius: 3px; padding: 3px 10px; transition: 0.2s;
+  }
+  .names a:hover { background: var(--pink); color: #1a0510; }
+
+  #empty { display: none; color: var(--muted); padding: 40px 0 80px; }
+
+  footer { text-align: center; color: #7a5568; font-size: 0.75rem; letter-spacing: 3px; padding: 40px; border-top: 1px solid var(--line); }
+
+  @media (max-width: 700px) {
+    nav { flex-direction: column; gap: 10px; padding: 14px; }
+    #search { width: 100%; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html">PHILADELPHIA-CHAOS</a>
+  <ul>
+    <li><a class="link" href="index.html">Home</a></li>
+    <li><a class="link" href="characters.html">Characters</a></li>
+    <li><a class="link active" href="locations.html">Locations</a></li>
+    <li><a class="link" href="index.html#lore">Lore</a></li>
+    <li><a class="link" href="index.html#timeline">Timeline</a></li>
+  </ul>
+</nav>
+
+<div class="wrap">
+  <header class="top">
+    <h1>LOCATIONS</h1>
+    <p>West Philadelphia, 2005. Search by name or pick an area.</p>
+  </header>
+
+  <div class="controls">
+    <input id="search" type="text" placeholder="Search by name...">
+    <button class="chip on" data-area="all">All</button>
+    <button class="chip" data-area="manor">Manor</button>
+    <button class="chip" data-area="bar / club">Bar / Club</button>
+    <button class="chip" data-area="skatepark">Skatepark</button>
+    <button class="chip" data-area="store">Store</button>
+  </div>
+
+  <!--
+    HOW TO ADD A LOCATION:
+    Copy one whole <div class="loc"> ... </div> block below, paste it right after,
+    and change the name, the area, the description, and the character names.
+    If it's a NEW area, also add a new button above, like:
+      <button class="chip" data-area="new area name">New Area Name</button>
+    (data-area is always lowercase, and must match on the button and the card.)
+    The character names link to the Characters page. Delete the whole
+    <div class="hangs"> part if you don't want to list anyone.
+  -->
+  <div class="grid" id="grid">
+
+    <div class="loc" data-area="manor" data-name="vane mansion">
+      <div class="loc-head">
+        <div class="loc-icon">🏚️</div>
+        <div>
+          <h3>VANE MANSION</h3>
+          <div class="area">Manor</div>
+        </div>
+      </div>
+      <p class="desc">A dark and gloomy manor with trees surrounding it. The Vane house has had bloodlines of restless murderers resting inside, and all of the Vane siblings' friends are too scared to go in.</p>
+      <div class="hangs">
+        <small>Hangs out here</small>
+        <div class="names">
+          <a href="characters.html">Malachi</a>
+          <a href="characters.html">Lucier</a>
+          <a href="characters.html">Valentine</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="loc" data-area="bar / club" data-name="pretty thirsty">
+      <div class="loc-head">
+        <div class="loc-icon">🍸</div>
+        <div>
+          <h3>PRETTY THIRSTY</h3>
+          <div class="area">Bar / Club</div>
+        </div>
+      </div>
+      <p class="desc">A low-funded bar and club where basically all the druggy teens, fucked up teens, and losers hang out. It has neon lighting, and it's dark without it. Illegal shit goes down here all the time, and it never goes out of business.</p>
+      <div class="hangs">
+        <small>Hangs out here</small>
+        <div class="names">
+          <a href="characters.html">Valentine</a>
+          <a href="characters.html">Luka</a>
+          <a href="characters.html">Denzel</a>
+          <a href="characters.html">Mikey</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="loc" data-area="skatepark" data-name="rays skatepark">
+      <div class="loc-head">
+        <div class="loc-icon">🛹</div>
+        <div>
+          <h3>RAY'S SKATEPARK</h3>
+          <div class="area">Skatepark</div>
+        </div>
+      </div>
+      <p class="desc">An occasionally blocked-off, graffitied skatepark. People don't care and go in anyway, and the cops barely give a fuck.</p>
+      <div class="hangs">
+        <small>Hangs out here</small>
+        <div class="names">
+          <a href="characters.html">Denzel</a>
+          <a href="characters.html">Tylar</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="loc" data-area="store" data-name="lipstick convenience">
+      <div class="loc-head">
+        <div class="loc-icon">🥤</div>
+        <div>
+          <h3>LIPSTICK CONVENIENCE</h3>
+          <div class="area">Store</div>
+        </div>
+      </div>
+      <p class="desc">A cheap, always-empty convenience store with the best-tasting sodas ever. The slushies are ass, though.</p>
+      <div class="hangs">
+        <small>Hangs out here</small>
+        <div class="names">
+          <a href="characters.html">Luka</a>
+          <a href="characters.html">Tylar</a>
+          <a href="characters.html">Mikey</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <p id="empty">No locations found.</p>
+</div>
+
+<footer>PHILADELPHIA CHAOS &middot; BUILT WITH GITHUB PAGES</footer>
+
+<script>
+  const search = document.getElementById('search');
+  const chips = document.querySelectorAll('.chip');
+  const cards = document.querySelectorAll('.loc');
+  const empty = document.getElementById('empty');
+  let area = 'all';
+
+  function update() {
+    const q = search.value.trim().toLowerCase();
+    let shown = 0;
+    cards.forEach(c => {
+      const okArea = area === 'all' || c.dataset.area === area;
+      const okName = c.dataset.name.includes(q);
+      const show = okArea && okName;
+      c.style.display = show ? '' : 'none';
+      if (show) shown++;
+    });
+    empty.style.display = shown ? 'none' : 'block';
+  }
+
+  chips.forEach(ch => ch.addEventListener('click', () => {
+    chips.forEach(x => x.classList.remove('on'));
+    ch.classList.add('on');
+    area = ch.dataset.area;
+    update();
+  }));
+  search.addEventListener('input', update);
+</script>
+
+</body>
+</html>
