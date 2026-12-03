@@ -1,2 +1,2 @@
-# my-wiki
-The Lore you've been waiting for.
+# PHILADELPHIA-CHAOS
+The Lore You've Been Waiting For.
