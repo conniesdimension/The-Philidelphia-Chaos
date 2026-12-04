@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lore - Philadelphia Chaos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0709;
+    --card: #1a0f13;
+    --line: #3a1f2b;
+    --pink: #ff4fa3;
+    --pink-soft: #ff9ccf;
+    --text: #f5e6ee;
+    --muted: #b98aa3;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: radial-gradient(ellipse at 50% 10%, #2a0f1e 0%, var(--bg) 60%);
+    color: var(--text);
+    font-family: 'Space Mono', monospace;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* NAV BAR */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 40px;
+    background: rgba(13,7,9,0.92);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(6px);
+  }
+  .logo { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--pink); letter-spacing: 2px; text-decoration: none; }
+  nav ul { display: flex; gap: 6px; list-style: none; flex-wrap: wrap; }
+  nav a.link {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;
+    padding: 8px 14px; border-radius: 4px; transition: 0.2s;
+  }
+  nav a.link:hover, nav a.link.active { color: var(--pink); background: rgba(255,79,163,0.12); }
+
+  /* HERO (everything centered) */
+  .hero { text-align: center; padding: 80px 20px 40px; }
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(5rem, 18vw, 12rem);
+    line-height: 1; color: var(--pink);
+    text-shadow: 0 0 40px rgba(255,79,163,0.4);
+  }
+  .subtitle {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1rem, 3.2vw, 2rem);
+    letter-spacing: clamp(4px, 1.2vw, 14px);
+    color: var(--pink-soft);
+    margin-top: 6px;
+  }
+  .divider { width: 80px; height: 2px; background: var(--pink); margin: 40px auto 0; box-shadow: 0 0 12px var(--pink); }
+
+  /* GROUP BUTTONS */
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; padding: 10px 20px 50px; }
+  .chip {
+    background: var(--card); border: 1px solid var(--line); color: var(--muted);
+    font-family: inherit; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase;
+    padding: 11px 18px; border-radius: 4px; cursor: pointer; transition: 0.2s;
+  }
+  .chip:hover { color: var(--pink); border-color: var(--pink); }
+  .chip.on { background: var(--pink); border-color: var(--pink); color: #1a0510; font-weight: 700; }
+
+  /* LORE ENTRIES (centered) */
+  .entries { max-width: 780px; margin: 0 auto; padding: 0 24px 100px; text-align: center; }
+  .entry { padding: 50px 0; border-top: 1px solid var(--line); }
+  .entry:first-child { border-top: none; padding-top: 10px; }
+  .entry .group { color: var(--pink-soft); font-size: 0.7rem; letter-spacing: 6px; text-transform: uppercase; }
+  .entry h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.8rem, 8vw, 4.5rem);
+    color: var(--pink); letter-spacing: 3px; line-height: 1.05;
+    text-shadow: 0 0 28px rgba(255,79,163,0.35);
+    margin: 8px 0 26px;
+  }
+  .entry p { color: #d9b8c9; font-size: 0.95rem; margin-bottom: 18px; }
+  .entry p.big { font-size: 1.05rem; color: var(--text); font-style: italic; }
+  .entry .names { margin-top: 28px; }
+
+  footer { text-align: center; color: #7a5568; font-size: 0.75rem; letter-spacing: 3px; padding: 40px; border-top: 1px solid var(--line); }
+
+  @media (max-width: 700px) {
+    nav { flex-direction: column; gap: 10px; padding: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="index.html">PHILADELPHIA-CHAOS</a>
+  <ul>
+    <li><a class="link" href="index.html">Home</a></li>
+    <li><a class="link" href="characters.html">Characters</a></li>
+    <li><a class="link" href="locations.html">Locations</a></li>
+    <li><a class="link active" href="lore.html">Lore</a></li>
+    <li><a class="link" href="index.html#timeline">Timeline</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <h1>LORE</h1>
+  <div class="subtitle">THIS TOWN ISN'T WHAT YOU THINK, SHIT GOES ON.</div>
+  <div class="divider"></div>
+</header>
+
+<div class="controls">
+  <button class="chip on" data-group="all">All</button>
+  <button class="chip" data-group="the vane family">The Vane Family</button>
+  <button class="chip" data-group="uni jocks">Uni Jocks</button>
+</div>
+
+<!--
+  HOW TO ADD A LORE ENTRY:
+  Copy one whole <div class="entry"> ... </div> block below, paste it right after,
+  and change the group (data-group and the small label), the title, and the text.
+  If it's a NEW group, also add a button above, like:
+    <button class="chip" data-group="new group name">New Group Name</button>
+  (data-group is always lowercase, and must match on the button and the entry.)
+  Each paragraph goes inside its own <p> ... </p>.
+-->
+<main class="entries">
+
+  <div class="entry" data-group="the vane family">
+    <div class="group">The Vane Family</div>
+    <h2>THE VANE FAMILY</h2>
+
+    <p>It started with the triplets' great-grandfather, Mike Vane, born on November 20th, 1900, into the world of sick yellow people. A great future successor with nothing to lose. His family climbed the financial market, putting people below him, and never cared about anyone else's lives. He was the little king of Philadelphia... only five when yellow fever attacked his mother.</p>
+
+    <p>His father, Roy Vane, didn't grieve. Grieving was weak, pathetic.</p>
+
+    <p>But he still wanted more children. One was terrible, unlucky.</p>
+
+    <p>He went to countless women's houses, leaving Mike all alone with nothing but infected maids. Roy was the same as his son. He didn't care. Who cared?! He figured other children, students of Rudolph Walton Primary School, would be envious of Mike staying home alone. Roy didn't really think of it... but he thought that little punk would be grateful.</p>
+
+    <p>Roy Vane would murder his victims after, housewives of military men, so they'd keep their mouths shut, and so Roy could live up his reputation. But one day... Mike saw. He was inspired, fascinated by his father's new behavior. He was oh-so-young. He couldn't help himself. But then the Yellow Plague ended. Roy found satisfaction.</p>
+
+    <p class="big">He didn't stop.</p>
+
+    <p>Soon, that legacy went down to Mike Vane's family. Then Ambrose's. Then, his sons. Malachi, Lucier, and Valentine.</p>
+  </div>
+
+  <div class="entry" data-group="uni jocks">
+    <div class="group">Uni Jocks</div>
+    <h2>THE UNI JOCKS</h2>
+
+    <p>On campus, the Uni Jocks are untouchable. Coaches look the other way, professors pass them, and the university keeps its mouth shut because the trophies keep coming. Off campus, they're something else entirely.</p>
+
+    <p>Nobody says it out loud, but everyone in West Philadelphia has noticed the same thing: the people who date a Uni Jock don't stay people who date a Uni Jock. They "left town," everyone says. Their lockers get cleaned out. Their phones stop ringing. The exes are always gone by spring, and the Jocks always have an alibi, and the alibi is always each other.</p>
+
+    <p>Luka White, twenty-five, started it. He found Pretty Thirsty when it was just a dark room with a neon sign, and he turned its back rooms into the pack's business. Whatever illegal shit goes down there goes through him first. If someone owes him, he never says it. He just remembers.</p>
+
+    <p>Mikey Daniels, twenty-four, keeps his headphones on and his mouth shut. He's the one who listens. Every secret ever whispered in that bar ends up in his head, and he decides which ones are worth keeping and which ones need burying.</p>
+
+    <p>Denzel Chains, twenty-three, handles the part of things that doesn't happen in daylight. Ray's Skatepark gets blocked off every now and then, and nobody asks why. The cops barely give a fuck, and the Jocks make sure of it.</p>
+
+    <p>Tylar Rome, twenty-one, is the youngest and the newest to all of it. He still flinches. The others are patient with that, for now.</p>
+
+    <p>What happens when the doors of Pretty Thirsty lock at 4 AM, nobody who was there will say. The ones who weren't there don't want to know. Some things aren't spoken about in Philadelphia, only felt the next morning, in the way the Jocks smile.</p>
+
+    <p class="big">Afterward, they always end up at Lipstick Convenience, the only place in town that's always empty, splitting the best soda in Philadelphia like nothing ever happened.</p>
+  </div>
+
+</main>
+
+<footer>PHILADELPHIA CHAOS &middot; BUILT WITH GITHUB PAGES</footer>
+
+<script>
+  const chips = document.querySelectorAll('.chip');
+  const entries = document.querySelectorAll('.entry');
+
+  chips.forEach(ch => ch.addEventListener('click', () => {
+    chips.forEach(x => x.classList.remove('on'));
+    ch.classList.add('on');
+    const g = ch.dataset.group;
+    entries.forEach(e => {
+      e.style.display = (g === 'all' || e.dataset.group === g) ? '' : 'none';
+    });
+  }));
+</script>
+
+</body>
+</html>
